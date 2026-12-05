@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEBORNE ATLAS — Ride the Comet Currents</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" aria-label="Tideborne Atlas space exploration game">
+  <canvas id="scene" aria-label="Star map, flight view, planet surface and harbor"></canvas>
+
+  <header id="topbar">
+    <div id="brand">
+      <h1>TIDEBORNE ATLAS</h1>
+      <p>Ride the comet currents · 36 worlds · 60 days</p>
+    </div>
+    <section id="resources" aria-label="Voyage resources"></section>
+    <nav id="top-actions" aria-label="Game actions">
+      <button id="btn-save" type="button" title="Save voyage (F5)">Save</button>
+      <button id="btn-load" type="button" title="Load saved voyage (F9)">Load</button>
+      <button id="btn-sound" type="button" title="Toggle sound (M)">Sound on</button>
+      <button id="btn-help" type="button" title="Help (H)">Help</button>
+    </nav>
+  </header>
+
+  <aside id="sidepanel" aria-label="Objective, context and discovery log">
+    <section id="objective-card"></section>
+    <section id="context-card"></section>
+    <nav id="action-bar" aria-label="Context actions"></nav>
+    <section id="log-card">
+      <h2>Discovery Log <span id="codex-count"></span></h2>
+      <ul id="discovery-log"></ul>
+    </section>
+  </aside>
+
+  <footer id="bottombar">
+    <nav id="mode-bar" aria-label="Views">
+      <button type="button" data-mode="flight">Flight <kbd>F</kbd></button>
+      <button type="button" data-mode="atlas">Star Atlas <kbd>Tab</kbd></button>
+      <button type="button" data-mode="surface" id="mode-surface">Surface <kbd>L</kbd></button>
+      <button type="button" data-mode="harbor" id="mode-harbor">Harbor <kbd>B</kbd></button>
+    </nav>
+    <p id="controls-hint">WASD thrust · mouse steer · <kbd>Q</kbd> scan · <kbd>E</kbd> land/dock · <kbd>G</kbd> autopilot</p>
+    <p id="current-readout" aria-live="polite"></p>
+  </footer>
+
+  <section id="toast" aria-live="polite"></section>
+
+  <section id="overlay" hidden>
+    <article id="overlay-card">
+      <h2 id="overlay-title">How to ride the tides</h2>
+      <div id="overlay-body"></div>
+      <nav id="overlay-actions">
+        <button id="overlay-primary" type="button">Return to the currents</button>
+        <button id="overlay-restart" type="button">Restart voyage</button>
+      </nav>
+    </article>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
